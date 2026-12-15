@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60" fill="none" stroke="#a77c3d" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="rotate(-20 41 32)">
+    <circle cx="41" cy="32" r="15"/><path d="M41 17 34 10 37 6H45L48 10 41 17 39 10 41 6 43 10 41 17M34 10H48" stroke-width="1.15"/>
+  </g>
+  <circle cx="60" cy="32" r="15"/>
+  <path d="M50 10V3m-5 9-3-5m13 5 3-5" stroke-width="1.2"/>
+  <g id="sprig" stroke-width="1.1">
+    <path d="M43 54Q18 51 13 30M26 47Q16 46 10 42M21 42Q22 38 20 32"/>
+    <path fill="#a77c3d" d="M17 39Q9 36 8 31Q14 32 17 39M24 46Q21 40 23 37Q26 41 24 46M34 52Q26 49 21 53Q27 55 34 52M15 35Q16 27 11 23Q11 31 15 35M19 46Q13 40 6 41Q11 46 19 46"/>
+    <circle cx="18" cy="29" r="1"/>
+  </g>
+  <use href="#sprig" transform="translate(100) scale(-1 1)"/>
+</svg>

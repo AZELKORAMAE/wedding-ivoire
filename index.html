@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr" class="closed">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ecf0f3">
+  <title>AZ-ELKORAMAE &amp; WISSAL · 27 juillet 2027</title>
+  <link rel="icon" href="assets/rings.svg">
+  <link rel="preload" href="assets/vibes.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="invite.js"></script>
+  <noscript><style>.closed{overflow:auto}#cover,.tools,form,.countdown,.timer{display:none}</style></noscript>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mail" viewBox="0 0 24 24">
+      <rect x="1.5" y="5" width="21" height="14.5" rx="2.4"/>
+      <path d="M2 6.4 11 13q1 .7 2 0l9-6.6M2.4 18.6 9 12m12.6 6.6L15 12"/>
+    </symbol>
+    <symbol id="cal" viewBox="0 0 24 24">
+      <rect x="3" y="4.5" width="18" height="17" rx="2.7"/>
+      <path d="M7 2v5m10-5v5M3 10h18M9 15.5h6m-3-3v6"/>
+    </symbol>
+    <symbol id="pin" viewBox="0 0 24 24">
+      <path d="M20 10q0 4-8 12-8-8-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  </svg>
+  <audio id="music" src="assets/ivoire.mp3" loop preload="metadata"></audio>
+  <div class="tools">
+    <div id="languages" lang="en">
+      <button lang="fr" aria-label="Français" aria-pressed="true">FR</button>
+      <button lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+    <button id="sound" aria-label="Musique" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8.5 17V5.5L20 3v11.5M8.5 9 20 6.5"/>
+        <g fill="currentColor"><ellipse cx="5.5" cy="17.8" rx="3" ry="2.2" transform="rotate(-18 5.5 17.8)"/><ellipse cx="17" cy="15.3" rx="3" ry="2.2" transform="rotate(-18 17 15.3)"/></g>
+      </svg>
+      <span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    </button>
+  </div>
+
+  <div id="cover">
+    <div class="gate" aria-hidden="true">
+      <div class="leaf left"></div><div class="leaf right"></div>
+    </div>
+    <div class="title">
+      <img src="assets/rings.svg" class="rings" alt="">
+      <div class="eyebrow ruled" data-en="The wedding of">Le mariage de</div>
+      <h1 class="names"><span>AZ-ELKORAMAE</span> <em>&amp;</em> <span>WISSAL</span></h1>
+      <time datetime="2027-07-27" data-en="27 July 2027">27 juillet 2027</time>
+      <div class="city eyebrow" data-en="London">Londres</div>
+    </div>
+    <button id="open" class="pill">
+      <svg aria-hidden="true"><use href="#mail"/></svg>
+      <span data-en="Open invitation">Ouvrir l’invitation</span>
+    </button>
+  </div>
+  <canvas id="air" aria-hidden="true"></canvas>
+
+  <main>
+    <header id="welcome" tabindex="-1">
+      <div class="arch"><img src="assets/portrait.webp" alt="AZ-ELKORAMAE &amp; WISSAL" width="880" height="1100"></div>
+      <div class="intro">
+        <small class="eyebrow ruled" data-en="Together with our families">Entourés de nos familles</small>
+        <h2 class="names"><span>AZ-ELKORAMAE</span> <em>&amp;</em> <span>WISSAL</span></h2>
+        <p data-en="We would love for you to join us as we celebrate our marriage in London.">Nous avons la joie de vous inviter à célébrer notre mariage à Londres.</p>
+        <div class="when"><span data-en="Tuesday">Mardi</span><strong>27</strong><span data-en="July 2027">Juillet 2027</span></div>
+        <a href="wedding.ics" download class="link"><svg aria-hidden="true"><use href="#cal"/></svg><span data-en="Add to calendar">Ajouter à mon agenda</span></a>
+      </div>
+      <a class="next" href="#blessing" aria-label="Suite"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </header>
+    <section class="verse" id="blessing">
+      <div class="reveal">
+        <p lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <div class="star" aria-hidden="true">✧</div>
+        <p lang="ar" dir="rtl">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+        <p data-en="“And among His signs is that He created for you spouses from among yourselves so that you may find peace in them, and He placed affection and mercy between you.”">« Et parmi Ses signes, Il a créé pour vous, de vous-mêmes, des époux pour que vous trouviez auprès d’eux la tranquillité, et Il a mis entre vous affection et miséricorde. »</p>
+        <small class="eyebrow" data-en="Qur’an · Ar-Rum 30:21 · Excerpt">Coran · Ar-Rum 30:21 · Extrait</small>
+      </div>
+    </section>
+    <section class="day">
+      <div class="reveal">
+        <small class="eyebrow ruled" data-en="27 July 2027">27 juillet 2027</small>
+        <h2 class="countdown" data-en="Until we say “I do”">Avant de dire « oui »</h2>
+        <div class="timer" role="timer">
+          <div><b>–</b><span data-en="Days">Jours</span></div>
+          <div><b>–</b><span data-en="Hours">Heures</span></div>
+          <div><b>–</b><span>Min</span></div>
+          <div><b>–</b><span>Sec</span></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <img class="rings" src="assets/rings.svg" alt="">
+        <h2 data-en="Our wedding day">Le programme</h2>
+        <ol>
+          <li data-en="Wedding ceremony">Cérémonie de mariage</li>
+          <li data-en="Welcome reception">Cocktail de bienvenue</li>
+          <li data-en="Wedding portraits">Photos des mariés</li>
+          <li data-en="Celebration dinner">Dîner de fête</li>
+        </ol>
+        <p class="note" data-en="Proposed programme · Times to be confirmed">Programme prévisionnel · Horaires à confirmer</p>
+      </div>
+    </section>
+    <section class="venue">
+      <img class="reveal" src="assets/ritz.webp" width="1536" height="1024" alt="The Ritz London" loading="lazy">
+      <div class="reveal">
+        <small class="eyebrow ruled" data-en="Proposed venue">Lieu envisagé</small>
+        <h2>The Ritz London</h2>
+        <p>150 Piccadilly, London W1J 9BR</p>
+        <a class="link" href="https://maps.google.com/?q=The+Ritz+London+150+Piccadilly" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#pin"/></svg><span data-en="View map">Voir sur la carte</span>
+        </a>
+        <p class="note" data-en="We’ll confirm the venue and arrival time closer to the day.">Nous vous confirmerons le lieu et l’heure d’arrivée à l’approche du mariage.</p>
+      </div>
+    </section>
+    <section class="reply">
+      <div class="reveal">
+        <small class="eyebrow ruled">RSVP</small>
+        <h2 data-en="Will you join us?">Serez-vous des nôtres ?</h2>
+        <form>
+          <label for="guest" data-en="Your full name">Prénom et nom</label>
+          <input id="guest" name="guest" required maxlength="80" autocomplete="name" pattern=".*\S.*">
+          <fieldset>
+            <legend data-en="Will you attend?">Votre réponse</legend>
+            <label><input type="radio" name="attending" value="yes" checked><span data-en="Joyfully accept">Oui, avec joie</span></label>
+            <label><input type="radio" name="attending" value="no"><span data-en="Regretfully decline">Malheureusement non</span></label>
+          </fieldset>
+          <label class="party" for="party" data-en="Accompanying guests (optional)">Accompagnants (facultatif)</label>
+          <input class="party" id="party" name="party" maxlength="150">
+          <button class="pill dark"><span data-en="Prepare reply">Préparer ma réponse</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </form>
+        <div id="result" hidden>
+          <textarea rows="5" readonly aria-label="Message"></textarea>
+          <div class="actions">
+            <button class="pill dark" id="share" data-en="Share">Partager</button>
+            <button class="pill" id="copy" data-en="Copy">Copier</button>
+          </div>
+          <button id="edit" class="link" data-en="Edit my reply">Modifier ma réponse</button>
+        </div>
+        <p role="status" class="note" data-en="Share your message with the person who sent you this invitation.">Partagez votre message avec la personne qui vous a envoyé l’invitation.</p>
+      </div>
+    </section>
+    <footer>
+      <small class="eyebrow ruled" data-en="With all our love">Avec tout notre amour</small>
+      <div class="names"><span>AZ-ELKORAMAE</span> <em>&amp;</em> <span>WISSAL</span></div>
+      <button id="replay" class="link" data-en="Back to the cover">Revoir le faire-part</button>
+    </footer>
+  </main>
+</body>
+</html>
