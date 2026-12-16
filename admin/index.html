@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f9f7f1">
+  <title>Créer une enveloppe · AZ-ELKORAMAE &amp; WISSAL</title>
+  <link rel="icon" href="/assets/rings.svg">
+  <link rel="stylesheet" href="/admin/enveloppe.css">
+  <script defer src="/admin/enveloppe.js"></script>
+</head>
+<body>
+  <header>
+    <a href="/" class="brand"><img src="/assets/rings.svg" alt=""> Ivoire</a>
+    <a href="/" class="back">Voir le faire-part <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+  </header>
+  <main>
+    <div class="settings">
+      <div class="kicker">27 juillet 2027 <i>✦</i> Londres</div>
+      <h1>Votre enveloppe</h1>
+      <p>Créez un PDF personnalisé. Vos invités pourront toucher l’enveloppe pour ouvrir le faire-part.</p>
+      <label for="guest">Destinataire <span>facultatif</span></label>
+      <input id="guest" maxlength="56" placeholder="Ex. Famille Bennani" autocomplete="off" dir="auto">
+      <fieldset>
+        <legend>Langue de l’enveloppe</legend>
+        <label><input type="radio" name="language" value="fr" checked><span>Français</span></label>
+        <label><input type="radio" name="language" value="en"><span>English</span></label>
+      </fieldset>
+    </div>
+    <div class="preview">
+      <canvas width="1122" height="1402" aria-label="Aperçu du PDF" role="img"></canvas>
+      <p id="caption">Préparation de l’enveloppe…</p>
+    </div>
+    <div class="actions">
+      <button id="download" type="button" disabled>
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+        Télécharger le PDF
+      </button>
+      <button id="share" type="button" hidden disabled>
+        <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>
+        Partager le PDF
+      </button>
+      <p id="help" role="status">Sur WhatsApp, joignez le PDF comme document pour conserver le lien cliquable.</p>
+      <button class="copy" id="copy" type="button">Copier le lien du faire-part</button>
+    </div>
+  </main>
+  <noscript>Activez JavaScript pour préparer votre enveloppe PDF.</noscript>
+</body>
+</html>

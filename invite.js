@@ -22,13 +22,28 @@ function soundState() {
 }
 async function play() {
   try {
-    await music.play();
+    if (!document.hidden) await music.play();
   } catch {
     soundState();
     sound.title = english ? 'Try playing again' : 'Relancer la musique';
   }
 }
-music.addEventListener('play', soundState);
+// Keep the playback position, and wait for an explicit gesture to resume.
+function pauseForExit() {
+  if (!music.paused) {
+    silent = true;
+    music.pause();
+  }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) pauseForExit();
+});
+window.addEventListener('blur', pauseForExit);
+window.addEventListener('pagehide', pauseForExit);
+music.addEventListener('play', () => {
+  if (document.hidden) pauseForExit();
+  soundState();
+});
 music.addEventListener('pause', soundState);
 sound.onclick = () => {
   silent = !music.paused;
@@ -171,6 +186,7 @@ form.onsubmit = event => {
   const message = english
     ? 'Yes! I’ll be there for your wedding on 27 July 2027. 💛'
     : 'Yes ! Je confirme ma présence à votre mariage le 27 juillet 2027. 💛';
+  pauseForExit();
   window.location.assign(form.action + '?text=' + encodeURIComponent(message + '\n' + fullName));
 };
 
@@ -185,6 +201,10 @@ all('#languages button').forEach(button => button.onclick = () => {
   soundState();
   countdown();
 });
+
+if (new URLSearchParams(location.search).get("lang") === "en") {
+  document.querySelector("#languages [lang=en]").click();
+}
 
 // Falling petals turn in a gentle crosswind. Ripples catch the light near the swans.
 const canvas = $('#air');

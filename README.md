@@ -6,7 +6,17 @@ Invitation du 27 juillet 2027 à Londres. Cette version est indépendante de Wed
 
 Sur Vercel, sélectionner le dépôt `wedding-ivoire`, la branche `main`, le dossier racine et le préréglage Other. Aucune étape de compilation n’est nécessaire. Le site est statique et ne nécessite aucune variable d’environnement.
 
-Les polices, les illustrations et le piano sont locaux. L’ouverture déclenche la musique. Le bouton de langue permet de passer du français à l’anglais. L’écriture progressive respecte les préférences de réduction des animations. Pour changer la date, mettre à jour le texte, le compte à rebours et `wedding.ics`.
+Les polices, les illustrations et le piano sont locaux. L’ouverture déclenche une version instrumentale de « My Heart Will Go On ». La musique se met en pause quand la page est masquée, perd le focus ou ouvre WhatsApp. Le bouton de musique permet de reprendre la lecture. Le bouton de langue permet de passer du français à l’anglais. L’écriture progressive respecte les préférences de réduction des animations. Pour changer la date, mettre à jour le texte, le compte à rebours et `wedding.ics`.
+
+## Créer une enveloppe PDF
+
+Ouvrir [le générateur](https://wedding-ivoire.vercel.app/admin). Cette page publique ne demande aucun mot de passe et n’offre aucun accès à des données administratives. Elle génère les fichiers uniquement dans le navigateur.
+
+1. Saisir éventuellement un nom et choisir le français ou l’anglais. L’aperçu se met à jour automatiquement.
+2. Utiliser « Partager le PDF » sur un téléphone compatible et choisir WhatsApp, ou télécharger le PDF puis le joindre comme document.
+3. Dans le PDF, toucher l’enveloppe pour ouvrir le site. Si le lecteur de PDF ne gère pas les liens, le bouton « Copier le lien du faire-part » permet de partager aussi le lien dans le message.
+
+Le nom sert uniquement à personnaliser l’image et le nom du fichier. La destination est définie dans `admin/enveloppe.js` et imprimée sur l’enveloppe. La modifier aux deux endroits en cas de changement de domaine. Les PDF déjà distribués conservent leur lien.
 
 ## Confirmations sur WhatsApp
 
@@ -19,5 +29,7 @@ Le site ne conserve aucune réponse. Le lien `wa.me` est public. Pour changer de
 ## Vérification
 
 Lancer `python3 -m http.server 3000 --bind 127.0.0.1` à la racine pour tester le site. Le test `python3 test/whatsapp.py` utilise Playwright et Chromium pour vérifier la redirection sans contacter WhatsApp.
+
+Le test `python3 test/envelope.py` vérifie le fichier, son lien, le partage simulé et les événements de pause avec Chromium, Playwright et PyMuPDF.
 
 Les attributions et les conditions de réutilisation se trouvent dans `licenses/`.
