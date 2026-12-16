@@ -159,11 +159,24 @@ setInterval(countdown, 1000);
 const form = $('#guest-form');
 const fields = [...form.querySelectorAll('input')];
 const invalidName = $('#invalid-name');
+function prefillGuest() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  if (!fields.some(field => params.has(field.name))) return;
+  for (const field of fields) {
+    const name = (params.get(field.name) || '').trim().replace(/\s+/g, ' ');
+    field.value = name.length <= field.maxLength ? name : '';
+    field.removeAttribute('aria-invalid');
+  }
+  invalidName.hidden = true;
+}
+prefillGuest();
+window.addEventListener('hashchange', prefillGuest);
 $('#received').onclick = () => {
   $('#received').setAttribute('aria-expanded','true');
   $('#receipt').hidden = true;
   form.hidden = false;
-  fields[0].focus({preventScroll:true});
+  const focusTarget = fields.find(field => !field.value) || $('#confirm');
+  focusTarget.focus({preventScroll:true});
   const box = $('#rsvp .reveal');
   const space = window.visualViewport?.height || innerHeight;
   (space > box.offsetHeight + 120 ? box : form).scrollIntoView({block:'center'});

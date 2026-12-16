@@ -12,15 +12,15 @@ Les polices, les illustrations et le piano sont locaux. L’ouverture déclenche
 
 Ouvrir [le générateur](https://wedding-ivoire.vercel.app/admin). Cette page publique ne demande aucun mot de passe et n’offre aucun accès à des données administratives. Elle génère les fichiers uniquement dans le navigateur.
 
-1. Saisir éventuellement un nom et choisir le français ou l’anglais. L’aperçu se met à jour automatiquement.
+1. Saisir le prénom et le nom dans les champs facultatifs et choisir le français ou l’anglais. Pour un prénom composé, remplir les deux champs. Si on colle le nom complet uniquement dans le premier champ, le premier mot est pris pour prénom et le reste pour nom. L’aperçu se met à jour automatiquement.
 2. Utiliser « Partager le PDF » sur un téléphone compatible et choisir WhatsApp, ou télécharger le PDF puis le joindre comme document.
 3. Dans le PDF, toucher l’enveloppe pour ouvrir le site. Si le lecteur de PDF ne gère pas les liens, le bouton « Copier le lien du faire-part » permet de partager aussi le lien dans le message.
 
-Le nom sert uniquement à personnaliser l’image et le nom du fichier. La destination est définie dans `admin/enveloppe.js` et imprimée sur l’enveloppe. La modifier aux deux endroits en cas de changement de domaine. Les PDF déjà distribués conservent leur lien.
+Le lien du PDF et le lien copié incluent le prénom et le nom après le signe `#`. Cette partie du lien reste dans le navigateur lors du chargement du site. Toute personne qui reçoit le lien peut lire le nom. Régénérer les anciennes enveloppes pour bénéficier du préremplissage. La destination est définie dans `admin/enveloppe.js` et imprimée sur l’enveloppe. La modifier aux deux endroits en cas de changement de domaine. Les PDF déjà distribués conservent leur lien.
 
 ## Confirmations sur WhatsApp
 
-1. Choisir « Bien reçu » et saisir son prénom et son nom.
+1. Choisir « Bien reçu » et vérifier ou compléter son prénom et son nom. Les deux champs restent modifiables.
 2. Cliquer sur « Envoyer sur WhatsApp » pour ouvrir la conversation avec le message « Yes ! » et le nom complet.
 3. Vérifier le message et appuyer sur « Envoyer » dans WhatsApp.
 

@@ -1,4 +1,5 @@
 const guest = document.querySelector('#guest');
+const surname = document.querySelector('#surname');
 const paper = document.querySelector('canvas');
 const ctx = paper.getContext('2d');
 const download = document.querySelector('#download');
@@ -7,7 +8,26 @@ const help = document.querySelector('#help');
 const caption = document.querySelector('#caption');
 const background = new Image();
 const site = 'https://wedding-ivoire.vercel.app/';
-const link = () => document.querySelector('[value=en]').checked ? site + '?lang=en' : site;
+function invitation() {
+  const clean = input => input.value.trim().replace(/\s+/g, ' ');
+  let first = clean(guest);
+  let last = clean(surname);
+  // Preserve the previous workflow of pasting a full name into one field.
+  if (first.includes(' ') && !last) {
+    const space = first.indexOf(' ');
+    last = first.slice(space + 1);
+    first = first.slice(0, space);
+  }
+  const english = document.querySelector('[value=en]').checked;
+  const url = new URL(site);
+  if (english) url.searchParams.set('lang', 'en');
+  // The fragment stays in the browser and is not part of the HTTP request.
+  const params = new URLSearchParams();
+  if (first) params.set('firstName', first);
+  if (last) params.set('lastName', last);
+  url.hash = params.toString();
+  return {recipient: [first, last].filter(Boolean).join(' '), english, url: url.href};
+}
 const manual = help.textContent;
 let ready = false;
 let file;
@@ -96,10 +116,9 @@ async function prepare() {
   file = null;
   download.disabled = share.disabled = true;
   caption.textContent = 'Préparation de l’enveloppe…';
-  const recipient = guest.value.trim().replace(/\s+/g, ' ');
-  const url = link();
+  const {recipient, english, url} = invitation();
   try {
-    drawEnvelope(recipient, url !== site);
+    drawEnvelope(recipient, english);
     const blob = await new Promise(resolve => paper.toBlob(resolve, 'image/jpeg', .91));
     const bytes = await blob.arrayBuffer();
     if (version !== revision) return;
@@ -115,7 +134,7 @@ async function prepare() {
   }
 }
 
-guest.addEventListener('input', prepare);
+document.querySelector('.recipient').addEventListener('input', prepare);
 document.querySelector('fieldset').addEventListener('change', prepare);
 download.onclick = () => {
   if (!file) return;
@@ -137,7 +156,7 @@ share.onclick = async () => {
   }
 };
 document.querySelector('#copy').onclick = async () => {
-  const url = link();
+  const {url} = invitation();
   try {
     await navigator.clipboard.writeText(url);
     help.textContent = 'Lien copié. Vous pouvez le joindre au PDF dans WhatsApp.';

@@ -20,8 +20,15 @@
       <div class="kicker">27 juillet 2027 <i>✦</i> Londres</div>
       <h1>Votre enveloppe</h1>
       <p>Créez un PDF personnalisé. Vos invités pourront toucher l’enveloppe pour ouvrir le faire-part.</p>
-      <label for="guest">Destinataire <span>facultatif</span></label>
-      <input id="guest" maxlength="56" placeholder="Ex. Famille Bennani" autocomplete="off" dir="auto">
+      <div class="recipient">
+        <label>Prénom
+          <input id="guest" maxlength="50" placeholder="Ex. Lina" autocomplete="off" dir="auto">
+        </label>
+        <label>Nom
+          <input id="surname" maxlength="50" placeholder="Ex. El Amrani" autocomplete="off" dir="auto">
+        </label>
+      </div>
+      <p class="hint">Ces champs facultatifs personnalisent le PDF et préremplissent la réponse de l’invité.</p>
       <fieldset>
         <legend>Langue de l’enveloppe</legend>
         <label><input type="radio" name="language" value="fr" checked><span>Français</span></label>
