@@ -60,18 +60,66 @@ $('#replay').onclick = () => {
   $('#open').focus({preventScroll:true});
 };
 
-if (!reduce.matches && 'IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  }, {threshold:.08});
+// Keep every line laid out as a single text node, including joined Arabic letters.
+// Only the ink changes. Reading order, selection and line wrapping stay intact.
+function animateScroll() {
+  if (reduce.matches || !('IntersectionObserver' in window)) return;
   root.classList.add('motion');
-  all('.reveal').forEach(el => observer.observe(el));
-}
+  const canWrite = CSS.highlights && window.Highlight && Intl.Segmenter;
+  const unfinished = new Map();
+  if (canWrite) {
+    CSS.highlights.set('unwritten', new Highlight());
+    CSS.highlights.set('nib', new Highlight());
+  }
 
+  function write(el) {
+    if (!canWrite || reduce.matches) return;
+    const node = el.firstChild;
+    const segmenter = new Intl.Segmenter(el.lang || root.lang);
+    const stops = [...segmenter.segment(node.data)].map(s => s.index);
+    const duration = Math.min(2200, Math.max(620, stops.length * 40));
+    const start = performance.now() + Number(el.dataset.delay || 0);
+    const tail = new Range();
+    const tip = new Range();
+    tail.selectNodeContents(node);
+    CSS.highlights.get('unwritten').add(tail);
+    let frame;
+    function finish() {
+      cancelAnimationFrame(frame);
+      CSS.highlights.get('unwritten').delete(tail);
+      CSS.highlights.get('nib').delete(tip);
+      unfinished.delete(el);
+    }
+    unfinished.set(el, finish);
+    function advance(time) {
+      const count = Math.floor((time - start) / duration * stops.length);
+      if (count >= stops.length || !node.isConnected || reduce.matches) return finish();
+      if (count > 0) {
+        tail.setStart(node, stops[count]);
+        tip.setStart(node, stops[count-1]);
+        tip.setEnd(node, stops[count]);
+        CSS.highlights.get('nib').add(tip);
+      }
+      frame = requestAnimationFrame(advance);
+    }
+    frame = requestAnimationFrame(advance);
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const {target,isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      target.classList.add('visible');
+      if (target.matches('[data-write]')) write(target);
+    }
+  }, {rootMargin:'0px 0px -7% 0px'});
+  all('.reveal, [data-write], .timer, .day .rings, .star, .letter').forEach(el => observer.observe(el));
+  function finishAll() {
+    for (const finish of unfinished.values()) finish();
+  }
+  reduce.addEventListener('change', finishAll);
+  $('#languages').addEventListener('click', finishAll, true);
+}
+animateScroll();
 // Midnight in London falls at 23:00 UTC on the previous day in July.
 const wedding = Date.parse('2027-07-27T00:00:00+01:00');
 function countdown() {
@@ -79,7 +127,11 @@ function countdown() {
   const values = [Math.floor(total/86400), Math.floor(total/3600)%24, Math.floor(total/60)%60, total%60];
   all('.timer b').forEach((field,i) => {
     const value = String(values[i]).padStart(2, '0');
-    if (field.textContent !== value) field.textContent = value;
+    if (field.textContent === value) return;
+    field.textContent = value;
+    if (!reduce.matches && field.closest('.timer.visible') && field.getBoundingClientRect().bottom > 0) {
+      field.animate([{opacity:.35,transform:'translateY(-.13em)'},{opacity:1,transform:'none'}], {duration:370,easing:'ease-out'});
+    }
   });
   if (total === 0) {
     $('.timer').hidden = true;
@@ -89,55 +141,97 @@ function countdown() {
 countdown();
 setInterval(countdown, 1000);
 
-const form = $('form');
+const form = $('#guest-form');
 const result = $('#result');
-const message = $('textarea');
-const statusLine = $('[role=status]');
-const share = $('#share');
-const attending = () => form.elements.attending.value === 'yes';
-share.hidden = !navigator.share;
-function reply() {
-  const guest = $('#guest').value.trim();
-  const party = $('#party').value.trim();
-  const answer = attending() ?
-    (english ? 'I would love to celebrate with you!' : 'Je serai là avec joie !') :
-    (english ? 'Sadly, I won’t be able to join you.' : 'Je ne pourrai malheureusement pas être là.');
-  const guests = attending() && party ? (english ? ' Guests: ' : ' Avec moi : ') + party + '.' : '';
-  const thanks = english ? 'Thank you for inviting me to your wedding on 27 July 2027.' :
-    'Merci pour votre invitation au mariage du 27 juillet 2027.';
-  message.value = 'AZ-ELKORAMAE & WISSAL,\n' + thanks + ' ' + answer + guests + '\n' + guest;
+const statusLine = $('#status');
+const manual = $('#manual');
+const fields = [...form.querySelectorAll('input')];
+// The optional private invitation link can address a manual reply to the couple.
+// Verify the contact before using it. The link never controls the server recipient.
+let contact = '';
+const candidate = new URLSearchParams(location.hash.slice(1)).get('wa');
+if (/^\d{7,15}$/.test(candidate) && window.crypto?.subtle) {
+  crypto.subtle.digest('SHA-256',new TextEncoder().encode(candidate)).then(bytes => {
+    const hash = Array.from(new Uint8Array(bytes), n => n.toString(16).padStart(2,'0')).join('');
+    if (hash === '3a5ac2363523b95660e42f12fdeea1fdda6526c75a8b83d1da8bee7b9b1012e5') contact = candidate;
+  });
 }
-form.onchange = () => all('.party').forEach(e => e.hidden = !attending());
-form.onsubmit = e => {
-  e.preventDefault();
-  reply();
-  form.hidden = true;
-  result.hidden = false;
-  message.focus();
+const messages = {
+  direct: ['Il reste à envoyer le message prérempli aux mariés sur WhatsApp pour confirmer.', 'Send the prefilled WhatsApp message to the couple to confirm.'],
+  invalid: ['Indiquez votre prénom et votre nom.', 'Please enter your first and last name.'],
+  sending: ['Envoi en cours…', 'Sending…'],
+  sent: ['Votre confirmation a été transmise à WhatsApp.', 'Your confirmation was submitted to WhatsApp.'],
+  manual: ['L’envoi automatique est indisponible. Sélectionnez les mariés dans WhatsApp et envoyez le message pour confirmer.', 'Automatic sending is unavailable. Select the couple in WhatsApp and send the message to confirm.'],
+  unknown: ['Envoi non vérifié. Vérifiez auprès des mariés avant de réessayer.', 'We could not verify the response. Check with the couple before trying again.'],
+  wait: ['Veuillez patienter avant de réessayer.', 'Please wait before trying again.']
 };
-$('#edit').onclick = () => {
-  result.hidden = true;
+let state = '';
+function showStatus(next) {
+  state = next;
+  const label = state === 'manual' && contact ? 'direct' : state;
+  statusLine.textContent = messages[label]?.[english ? 1 : 0] || '';
+  $('#confirm').hidden = state === 'manual';
+  manual.hidden = !['manual','unknown'].includes(state);
+  form.querySelector(".note").hidden = !manual.hidden;
+  if (!manual.hidden) {
+    const who = fields.map(field => field.value.trim()).join(' ');
+    const answer = english ? 'I’m happy to accept your wedding invitation!' :
+      'J’ai bien reçu votre invitation et je confirme ma présence au mariage !';
+    manual.href = 'https://wa.me/' + contact + '?text=' + encodeURIComponent('AZ-ELKORAMAE & WISSAL,\n' + answer + '\n' + who);
+  } else manual.removeAttribute('href');
+}
+function centerReply(target) {
+  const box = $('#rsvp .reveal');
+  const space = window.visualViewport?.height || innerHeight;
+  (space > box.offsetHeight + 120 ? box : target).scrollIntoView({block:'center'});
+}
+$('#received').onclick = () => {
+  $('#received').setAttribute('aria-expanded','true');
+  $('#receipt').hidden = true;
   form.hidden = false;
-  statusLine.textContent = english ? statusLine.dataset.en : statusLine.dataset.fr;
-  $('#guest').focus();
+  fields[0].focus({preventScroll:true});
+  centerReply(form);
 };
-$('#copy').onclick = async () => {
-  try {
-    await navigator.clipboard.writeText(message.value);
-    statusLine.textContent = english ? 'Copied. Paste your reply into a message to the couple.' :
-      'Réponse copiée. Collez-la dans un message aux mariés.';
-  } catch {
-    message.focus();
-    message.select();
-    statusLine.textContent = english ? 'Copy the selected message.' : 'Copiez le message sélectionné.';
+form.oninput = () => showStatus('');
+form.onsubmit = async e => {
+  e.preventDefault();
+  if (['sending','sent','manual'].includes(state)) return;
+  const invalid = fields.find(field => !/^[\p{L}][\p{L}\p{M} .’'ʼ‐‑-]*$/u.test(field.value.trim()));
+  if (invalid) {
+    showStatus('invalid');
+    invalid.focus();
+    return;
   }
-};
-share.onclick = async () => {
+  const [firstName,lastName] = fields.map(field => field.value.trim());
+  showStatus('sending');
+  form.setAttribute('aria-busy','true');
+  $('#confirm').disabled = true;
+  fields.forEach(field => field.readOnly = true);
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 14000);
   try {
-    await navigator.share({text:message.value});
-  } catch (err) {
-    if (err.name !== 'AbortError') statusLine.textContent = english ?
-      'Sharing is unavailable. Copy your message instead.' : 'Partage indisponible. Vous pouvez copier votre message.';
+    const response = await fetch('/api/rsvp', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({firstName,lastName}), signal:controller.signal
+    });
+    const data = await response.json().catch(() => ({}));
+    if (response.ok && data.accepted === true) {
+      form.hidden = true;
+      $('#guest').textContent = firstName;
+      result.hidden = false;
+      result.focus({preventScroll:true});
+      showStatus('sent');
+    } else if (response.status === 429) showStatus('wait');
+    else if (response.status === 400) showStatus('invalid');
+    else showStatus(response.status === 504 ? 'unknown' : 'manual');
+  } catch {
+    showStatus('unknown');
+  } finally {
+    clearTimeout(timeout);
+    form.removeAttribute('aria-busy');
+    $('#confirm').disabled = false;
+    fields.forEach(field => field.readOnly = false);
+    centerReply(state === 'sent' ? result : statusLine);
   }
 };
 all('[data-en]').forEach(el => el.dataset.fr = el.textContent);
@@ -148,7 +242,7 @@ all('#languages button').forEach(button => button.onclick = () => {
   all('#languages button').forEach(el => el.setAttribute('aria-pressed', el === button));
   all('[data-en]').forEach(el => el.textContent = el.dataset[root.lang]);
   $('.next').setAttribute('aria-label', english ? 'Continue' : 'Suite');
-  if (!result.hidden) reply();
+  showStatus(state);
   soundState();
   countdown();
 });

@@ -11,11 +11,11 @@
 body,h1,h2,p,ol,fieldset{margin:0;padding:0}
 body{overflow-x:clip}
 .closed{overflow:hidden;overscroll-behavior:none}
-button,a,input,textarea{font:inherit;color:inherit}
+button,a,input{font:inherit;color:inherit}
 button,a{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s,box-shadow .25s,background .25s,transform .25s}
 button{border:0;padding:0;background:none}
 a{text-decoration:none}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #a17d46;outline-offset:4px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #a17d46;outline-offset:4px}
 [hidden]{display:none!important}
 svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
 .symbols{position:absolute;width:0;height:0}
@@ -51,7 +51,7 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.45;strok
 .title{position:absolute;top:26.3%;left:50%;transform:translate(-50%,-50%);width:100%;white-space:nowrap;text-shadow:0 1px 12px #fff9ee98}
 .rings{display:block;margin:0 auto;width:86px}
 .title .rings{width:clamp(53px,10svh,110px);margin-bottom:1.45svh}
-.eyebrow,.timer span,.pill,.link,.note,form,#result{font:normal 12px/1.55 Jost,Arial,sans-serif}
+.eyebrow,.timer span,.pill,.link,.note,form{font:normal 12px/1.55 Jost,Arial,sans-serif}
 .eyebrow,.timer span,.pill,.link{text-transform:uppercase;letter-spacing:.23em}
 .eyebrow{display:block}
 .ruled{display:flex;align-items:center;justify-content:center;gap:1.15em}
@@ -131,18 +131,56 @@ li:not(:last-child):after{content:"";position:absolute;width:calc(100% - 60px);t
 .venue{background:#f1f5f8;gap:4vw}
 .venue img{width:46%;height:auto;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse,#000 56%,transparent 74%)}
 .venue .note{max-width:40ch}
-form,#result{font-size:16px;text-align:left;max-width:445px;margin:42px auto 0}
-fieldset{border:0;margin:25px 0;display:flex;flex-wrap:wrap;gap:12px 25px}
-legend{margin-bottom:10px;padding:0}
-fieldset label{display:flex;gap:8px;cursor:pointer}
-input[type=radio]{width:18px;height:18px;margin:0;accent-color:var(--ink)}
-input:not([type]),textarea{display:block;margin-top:9px;border:1px solid #c4ccd0;border-radius:7px;width:100%;background:#fffefa;padding:12px 15px}
-textarea{resize:vertical}
+.reply{background:radial-gradient(ellipse at bottom,#f4ead9aa,transparent 70%),var(--paper)}
+.letter{color:var(--gold);margin-bottom:15px}
+.letter svg{width:83px;height:72px;stroke-width:1.35}
+#reply-heading{font-size:clamp(24px,5vw,60px);letter-spacing:.02em;margin:27px 0}
+#reply-heading em{font:normal .86em Script;color:var(--gold)}
+#receipt p,#result p:first-of-type{font-size:clamp(27px,3vw,36px);overflow-wrap:anywhere}
+#receipt button,#confirm{margin-top:28px}
+form,#result{max-width:475px;margin:35px auto 0;animation:arrive .55s both}
+.fields{display:flex;gap:16px;text-align:left;font-size:16px}
+.fields label{flex:1;min-width:0}
+.fields input{display:block;margin-top:7px;border:1px solid #c6bba6;border-radius:9px;width:100%;background:#fffdf8;padding:12px}
 .dark{background:var(--ink);color:var(--paper);box-shadow:0 7px 22px #1b3a5326}
-form .pill{display:flex;margin:35px auto 0}
-#result{text-align:center}
-.actions{display:flex;justify-content:center;gap:14px;margin:24px auto}
-.reply .note{max-width:45ch}
+.dark svg{width:18px;transition:transform .3s}
+.dark:hover svg{transform:translateX(4px)}
+.dark:disabled{opacity:.65;cursor:wait}
+#result{outline:0}
+#result svg{color:var(--gold);width:58px;height:58px;stroke-width:2;margin-bottom:10px}
+#result path{stroke-dasharray:45;animation:checkmark .8s .3s both}
+.reply .note{max-width:43ch}
+#status:empty{margin:0}
+#manual{margin-top:12px}
+@media(max-width:600px){
+  #reply-heading em{display:block;margin:.3em 0}
+  #reply-heading{font-size:9vw}
+  #confirm{font-size:11px;letter-spacing:.085em;padding:0 17px;gap:8px}
+  .fields{gap:12px}
+}
+@keyframes checkmark{from{stroke-dashoffset:45}to{stroke-dashoffset:0}}
+
+/* Ink, small ornaments and the programme timeline */
+::highlight(unwritten){color:transparent;text-shadow:none}
+::highlight(nib){color:#c89d5b;text-shadow:0 0 8px #f6c273a8}
+.verse::highlight(nib){color:#ffda98}
+.motion .visible.star{animation:twinkle 4.2s ease-in-out infinite}
+.motion .visible.letter .card{animation:letter 3.2s ease-in-out infinite}
+.motion .day .rings.visible{animation:float 3.6s ease-in-out infinite}
+.motion .timer.visible div{animation:arrive .75s both}
+.timer div:nth-child(2){animation-delay:.1s!important}
+.timer div:nth-child(3){animation-delay:.2s!important}
+.timer div:nth-child(4){animation-delay:.3s!important}
+.motion li:not(.visible){opacity:0}
+.motion li.visible:before{animation:arrive .5s both}
+.motion li.visible:after{animation:line .7s .28s both;transform-origin:left}
+@keyframes line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes vertical{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes twinkle{50%{transform:scale(1.16) rotate(22deg);text-shadow:0 0 22px #ffd18998}}
+@keyframes letter{50%{transform:translateY(-8px)}}
+@media(max-width:850px),(orientation:portrait){
+  .motion li.visible:after{animation-name:vertical;transform-origin:top}
+}
 footer{background:linear-gradient(#fffcf5b5,#fffcf523 58%,transparent 80%),var(--cover) center/100% 100%;padding:9vh 10px 0;height:max(560px,75svh)}
 footer .names{margin:24px 0 6px}
 .motion .reveal{opacity:0;transform:translateY(32px);transition:opacity .95s,transform .95s}
@@ -180,7 +218,7 @@ footer .names{margin:24px 0 6px}
   .eyebrow,.link{font-size:11px}
   .verse p{font-size:20px}
   .verse p[lang]{font-size:24px}
-  ol{flex-direction:column;align-items:flex-start;width:max-content;gap:26px;margin:35px auto}
+  ol{flex-direction:column;align-items:flex-start;width:max-content;max-width:100%;gap:26px;margin:35px auto}
   li{display:flex;align-items:center;gap:18px;padding:0;font-size:21px}
   li:before{margin:0;width:32px;font-size:24px}
   li:not(:last-child):after{top:100%;left:16px;width:1px;height:26px}
@@ -213,5 +251,5 @@ footer .names{margin:24px 0 6px}
 @media(prefers-reduced-motion:reduce){
   *,:before,:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
   #air{display:none}
-  .motion .reveal{opacity:1;transform:none}
+  .motion .reveal,.motion li:not(.visible){opacity:1;transform:none}
 }

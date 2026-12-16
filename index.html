@@ -9,7 +9,7 @@
   <link rel="preload" href="assets/vibes.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script defer src="invite.js"></script>
-  <noscript><style>.closed{overflow:auto}#cover,.tools,form,.countdown,.timer{display:none}</style></noscript>
+  <noscript><style>.closed{overflow:auto}#cover,.tools,.reply,.countdown,.timer{display:none}</style></noscript>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -73,17 +73,17 @@
     </header>
     <section class="verse" id="blessing">
       <div class="reveal">
-        <p lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p data-write lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
         <div class="star" aria-hidden="true">✧</div>
-        <p lang="ar" dir="rtl">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
-        <p data-en="“And among His signs is that He created for you spouses from among yourselves so that you may find peace in them, and He placed affection and mercy between you.”">« Et parmi Ses signes, Il a créé pour vous, de vous-mêmes, des époux pour que vous trouviez auprès d’eux la tranquillité, et Il a mis entre vous affection et miséricorde. »</p>
-        <small class="eyebrow" data-en="Qur’an · Ar-Rum 30:21 · Excerpt">Coran · Ar-Rum 30:21 · Extrait</small>
+        <p data-write data-delay="340" lang="ar" dir="rtl">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+        <p data-write data-delay="580" data-en="“And among His signs is that He created for you spouses from among yourselves so that you may find peace in them, and He placed affection and mercy between you.”">« Et parmi Ses signes, Il a créé pour vous, de vous-mêmes, des époux pour que vous trouviez auprès d’eux la tranquillité, et Il a mis entre vous affection et miséricorde. »</p>
+        <small data-write data-delay="740" class="eyebrow" data-en="Qur’an · Ar-Rum 30:21 · Excerpt">Coran · Ar-Rum 30:21 · Extrait</small>
       </div>
     </section>
     <section class="day">
       <div class="reveal">
-        <small class="eyebrow ruled" data-en="27 July 2027">27 juillet 2027</small>
-        <h2 class="countdown" data-en="Until we say “I do”">Avant de dire « oui »</h2>
+        <small data-write class="eyebrow ruled" data-en="27 July 2027">27 juillet 2027</small>
+        <h2 data-write class="countdown" data-en="Until we say “I do”">Avant de dire « oui »</h2>
         <div class="timer" role="timer">
           <div><b>–</b><span data-en="Days">Jours</span></div>
           <div><b>–</b><span data-en="Hours">Heures</span></div>
@@ -93,53 +93,71 @@
       </div>
       <div class="reveal">
         <img class="rings" src="assets/rings.svg" alt="">
-        <h2 data-en="Our wedding day">Le programme</h2>
+        <h2 data-write data-en="Our wedding day">Le programme</h2>
         <ol>
-          <li data-en="Wedding ceremony">Cérémonie de mariage</li>
-          <li data-en="Welcome reception">Cocktail de bienvenue</li>
-          <li data-en="Wedding portraits">Photos des mariés</li>
-          <li data-en="Celebration dinner">Dîner de fête</li>
+          <li data-write data-delay="120" data-en="Wedding ceremony">Cérémonie de mariage</li>
+          <li data-write data-delay="310" data-en="Welcome reception">Cocktail de bienvenue</li>
+          <li data-write data-delay="500" data-en="Wedding portraits">Photos des mariés</li>
+          <li data-write data-delay="690" data-en="Celebration dinner">Dîner de fête</li>
         </ol>
-        <p class="note" data-en="Proposed programme · Times to be confirmed">Programme prévisionnel · Horaires à confirmer</p>
+        <p data-write class="note" data-en="Proposed programme · Times to be confirmed">Programme prévisionnel · Horaires à confirmer</p>
       </div>
     </section>
     <section class="venue">
       <img class="reveal" src="assets/ritz.webp" width="1536" height="1024" alt="The Ritz London" loading="lazy">
       <div class="reveal">
-        <small class="eyebrow ruled" data-en="Proposed venue">Lieu envisagé</small>
-        <h2>The Ritz London</h2>
-        <p>150 Piccadilly, London W1J 9BR</p>
+        <small data-write class="eyebrow ruled" data-en="Proposed venue">Lieu envisagé</small>
+        <h2 data-write>The Ritz London</h2>
+        <p data-write>150 Piccadilly, London W1J 9BR</p>
         <a class="link" href="https://maps.google.com/?q=The+Ritz+London+150+Piccadilly" target="_blank" rel="noopener">
           <svg aria-hidden="true"><use href="#pin"/></svg><span data-en="View map">Voir sur la carte</span>
         </a>
-        <p class="note" data-en="We’ll confirm the venue and arrival time closer to the day.">Nous vous confirmerons le lieu et l’heure d’arrivée à l’approche du mariage.</p>
+        <p data-write class="note" data-en="We’ll confirm the venue and arrival time closer to the day.">Nous vous confirmerons le lieu et l’heure d’arrivée à l’approche du mariage.</p>
       </div>
     </section>
-    <section class="reply">
+    <section class="reply" id="rsvp" aria-labelledby="reply-heading">
       <div class="reveal">
-        <small class="eyebrow ruled">RSVP</small>
-        <h2 data-en="Will you join us?">Serez-vous des nôtres ?</h2>
-        <form>
-          <label for="guest" data-en="Your full name">Prénom et nom</label>
-          <input id="guest" name="guest" required maxlength="80" autocomplete="name" pattern=".*\S.*">
-          <fieldset>
-            <legend data-en="Will you attend?">Votre réponse</legend>
-            <label><input type="radio" name="attending" value="yes" checked><span data-en="Joyfully accept">Oui, avec joie</span></label>
-            <label><input type="radio" name="attending" value="no"><span data-en="Regretfully decline">Malheureusement non</span></label>
-          </fieldset>
-          <label class="party" for="party" data-en="Accompanying guests (optional)">Accompagnants (facultatif)</label>
-          <input class="party" id="party" name="party" maxlength="150">
-          <button class="pill dark"><span data-en="Prepare reply">Préparer ma réponse</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-        </form>
-        <div id="result" hidden>
-          <textarea rows="5" readonly aria-label="Message"></textarea>
-          <div class="actions">
-            <button class="pill dark" id="share" data-en="Share">Partager</button>
-            <button class="pill" id="copy" data-en="Copy">Copier</button>
-          </div>
-          <button id="edit" class="link" data-en="Edit my reply">Modifier ma réponse</button>
+        <div class="letter" aria-hidden="true">
+          <svg viewBox="0 0 88 75">
+            <path d="M10 32 42 8q2-1.5 4 0l32 24v34H10z" fill="#f4e8d2"/>
+            <g class="card">
+              <rect x="18" y="14" width="52" height="48" rx="2" fill="var(--paper)"/>
+              <path d="M44 35C23 23 41 17 44 25 47 17 65 23 44 35Z" fill="currentColor"/>
+            </g>
+            <path d="M10 32 44 51 78 32v34H10Z" fill="var(--paper)"/>
+            <path d="M10 66 41 45q3-2 6 0l31 21" fill="var(--paper)"/>
+          </svg>
         </div>
-        <p role="status" class="note" data-en="Share your message with the person who sent you this invitation.">Partagez votre message avec la personne qui vous a envoyé l’invitation.</p>
+        <small class="eyebrow ruled" data-en="An invitation from">Une invitation de</small>
+        <h2 id="reply-heading">AZ-ELKORAMAE <em>&amp;</em> WISSAL</h2>
+        <div id="receipt">
+          <p data-write data-en="Will you join us?">Serez-vous des nôtres ?</p>
+          <button class="pill dark" id="received" aria-expanded="false" aria-controls="guest-form">
+            <span data-en="Invitation received">Bien reçu</span><svg aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+        </div>
+        <form id="guest-form" method="post" hidden>
+          <div class="fields">
+            <label><span data-en="First name">Prénom</span>
+              <input name="firstName" required maxlength="50" autocomplete="given-name" autocapitalize="words" dir="auto">
+            </label>
+            <label><span data-en="Last name">Nom</span>
+              <input name="lastName" required maxlength="50" autocomplete="family-name" autocapitalize="words" dir="auto">
+            </label>
+          </div>
+          <p class="note" data-en="Your name and confirmation will be sent to the couple on WhatsApp.">Les mariés recevront votre nom et votre confirmation sur WhatsApp.</p>
+          <button class="pill dark" id="confirm">
+            <span data-en="Confirm attendance">Je confirme ma présence</span>
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+        </form>
+        <div id="result" tabindex="-1" hidden>
+          <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/><path d="m17 30 9 9 18-19"/></svg>
+          <p><span data-en="Thank you, ">Merci, </span><bdi id="guest"></bdi> !</p>
+          <p class="note" data-en="We look forward to celebrating with you.">Nous avons hâte de célébrer ce jour avec vous.</p>
+        </div>
+        <p id="status" role="status" class="note"></p>
+        <a class="pill dark" id="manual" hidden target="_blank" rel="noopener noreferrer" data-en="Send via WhatsApp">Envoyer sur WhatsApp</a>
       </div>
     </section>
     <footer>
