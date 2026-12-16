@@ -142,98 +142,38 @@ countdown();
 setInterval(countdown, 1000);
 
 const form = $('#guest-form');
-const result = $('#result');
-const statusLine = $('#status');
-const manual = $('#manual');
 const fields = [...form.querySelectorAll('input')];
-// The optional private invitation link can address a manual reply to the couple.
-// Verify the contact before using it. The link never controls the server recipient.
-let contact = '';
-const candidate = new URLSearchParams(location.hash.slice(1)).get('wa');
-if (/^\d{7,15}$/.test(candidate) && window.crypto?.subtle) {
-  crypto.subtle.digest('SHA-256',new TextEncoder().encode(candidate)).then(bytes => {
-    const hash = Array.from(new Uint8Array(bytes), n => n.toString(16).padStart(2,'0')).join('');
-    if (hash === '3a5ac2363523b95660e42f12fdeea1fdda6526c75a8b83d1da8bee7b9b1012e5') contact = candidate;
-  });
-}
-const messages = {
-  direct: ['Il reste à envoyer le message prérempli aux mariés sur WhatsApp pour confirmer.', 'Send the prefilled WhatsApp message to the couple to confirm.'],
-  invalid: ['Indiquez votre prénom et votre nom.', 'Please enter your first and last name.'],
-  sending: ['Envoi en cours…', 'Sending…'],
-  sent: ['Votre confirmation a été transmise à WhatsApp.', 'Your confirmation was submitted to WhatsApp.'],
-  manual: ['L’envoi automatique est indisponible. Sélectionnez les mariés dans WhatsApp et envoyez le message pour confirmer.', 'Automatic sending is unavailable. Select the couple in WhatsApp and send the message to confirm.'],
-  unknown: ['Envoi non vérifié. Vérifiez auprès des mariés avant de réessayer.', 'We could not verify the response. Check with the couple before trying again.'],
-  wait: ['Veuillez patienter avant de réessayer.', 'Please wait before trying again.']
-};
-let state = '';
-function showStatus(next) {
-  state = next;
-  const label = state === 'manual' && contact ? 'direct' : state;
-  statusLine.textContent = messages[label]?.[english ? 1 : 0] || '';
-  $('#confirm').hidden = state === 'manual';
-  manual.hidden = !['manual','unknown'].includes(state);
-  form.querySelector(".note").hidden = !manual.hidden;
-  if (!manual.hidden) {
-    const who = fields.map(field => field.value.trim()).join(' ');
-    const answer = english ? 'I’m happy to accept your wedding invitation!' :
-      'J’ai bien reçu votre invitation et je confirme ma présence au mariage !';
-    manual.href = 'https://wa.me/' + contact + '?text=' + encodeURIComponent('AZ-ELKORAMAE & WISSAL,\n' + answer + '\n' + who);
-  } else manual.removeAttribute('href');
-}
-function centerReply(target) {
-  const box = $('#rsvp .reveal');
-  const space = window.visualViewport?.height || innerHeight;
-  (space > box.offsetHeight + 120 ? box : target).scrollIntoView({block:'center'});
-}
+const invalidName = $('#invalid-name');
 $('#received').onclick = () => {
   $('#received').setAttribute('aria-expanded','true');
   $('#receipt').hidden = true;
   form.hidden = false;
   fields[0].focus({preventScroll:true});
-  centerReply(form);
+  const box = $('#rsvp .reveal');
+  const space = window.visualViewport?.height || innerHeight;
+  (space > box.offsetHeight + 120 ? box : form).scrollIntoView({block:'center'});
 };
-form.oninput = () => showStatus('');
-form.onsubmit = async e => {
-  e.preventDefault();
-  if (['sending','sent','manual'].includes(state)) return;
-  const invalid = fields.find(field => !/^[\p{L}][\p{L}\p{M} .’'ʼ‐‑-]*$/u.test(field.value.trim()));
+form.oninput = () => {
+  invalidName.hidden = true;
+  fields.forEach(field => field.removeAttribute('aria-invalid'));
+};
+form.onsubmit = event => {
+  event.preventDefault();
+  const invalid = fields.find(field => !/^\p{L}[\p{L}\p{M} .’'ʼ‐‑-]*$/u.test(field.value.trim()));
   if (invalid) {
-    showStatus('invalid');
+    invalidName.hidden = false;
+    invalid.setAttribute('aria-invalid','true');
     invalid.focus();
     return;
   }
-  const [firstName,lastName] = fields.map(field => field.value.trim());
-  showStatus('sending');
-  form.setAttribute('aria-busy','true');
-  $('#confirm').disabled = true;
-  fields.forEach(field => field.readOnly = true);
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 14000);
-  try {
-    const response = await fetch('/api/rsvp', {
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({firstName,lastName}), signal:controller.signal
-    });
-    const data = await response.json().catch(() => ({}));
-    if (response.ok && data.accepted === true) {
-      form.hidden = true;
-      $('#guest').textContent = firstName;
-      result.hidden = false;
-      result.focus({preventScroll:true});
-      showStatus('sent');
-    } else if (response.status === 429) showStatus('wait');
-    else if (response.status === 400) showStatus('invalid');
-    else showStatus(response.status === 504 ? 'unknown' : 'manual');
-  } catch {
-    showStatus('unknown');
-  } finally {
-    clearTimeout(timeout);
-    form.removeAttribute('aria-busy');
-    $('#confirm').disabled = false;
-    fields.forEach(field => field.readOnly = false);
-    centerReply(state === 'sent' ? result : statusLine);
-  }
+
+  const fullName = fields.map(field => field.value.trim()).join(' ');
+  const message = english
+    ? 'Yes! I’ll be there for your wedding on 27 July 2027. 💛'
+    : 'Yes ! Je confirme ma présence à votre mariage le 27 juillet 2027. 💛';
+  window.location.assign(form.action + '?text=' + encodeURIComponent(message + '\n' + fullName));
 };
+
 all('[data-en]').forEach(el => el.dataset.fr = el.textContent);
 all('#languages button').forEach(button => button.onclick = () => {
   root.lang = button.lang;
@@ -242,7 +182,6 @@ all('#languages button').forEach(button => button.onclick = () => {
   all('#languages button').forEach(el => el.setAttribute('aria-pressed', el === button));
   all('[data-en]').forEach(el => el.textContent = el.dataset[root.lang]);
   $('.next').setAttribute('aria-label', english ? 'Continue' : 'Suite');
-  showStatus(state);
   soundState();
   countdown();
 });

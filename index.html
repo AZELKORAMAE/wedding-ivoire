@@ -136,7 +136,7 @@
             <span data-en="Invitation received">Bien reçu</span><svg aria-hidden="true"><use href="#arrow"/></svg>
           </button>
         </div>
-        <form id="guest-form" method="post" hidden>
+        <form id="guest-form" action="https://wa.me/212693700583" hidden>
           <div class="fields">
             <label><span data-en="First name">Prénom</span>
               <input name="firstName" required maxlength="50" autocomplete="given-name" autocapitalize="words" dir="auto">
@@ -145,19 +145,13 @@
               <input name="lastName" required maxlength="50" autocomplete="family-name" autocapitalize="words" dir="auto">
             </label>
           </div>
-          <p class="note" data-en="Your name and confirmation will be sent to the couple on WhatsApp.">Les mariés recevront votre nom et votre confirmation sur WhatsApp.</p>
-          <button class="pill dark" id="confirm">
-            <span data-en="Confirm attendance">Je confirme ma présence</span>
+          <p id="invalid-name" class="note" role="alert" hidden data-en="Please enter your first and last name.">Indiquez votre prénom et votre nom.</p>
+          <p class="note" data-en="Your message will open in WhatsApp. Tap Send there to confirm.">Votre message s’ouvrira dans WhatsApp. Appuyez sur « Envoyer » pour confirmer.</p>
+          <button type="submit" class="pill dark" id="confirm">
+            <span data-en="Send via WhatsApp">Envoyer sur WhatsApp</span>
             <svg aria-hidden="true"><use href="#arrow"/></svg>
           </button>
         </form>
-        <div id="result" tabindex="-1" hidden>
-          <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/><path d="m17 30 9 9 18-19"/></svg>
-          <p><span data-en="Thank you, ">Merci, </span><bdi id="guest"></bdi> !</p>
-          <p class="note" data-en="We look forward to celebrating with you.">Nous avons hâte de célébrer ce jour avec vous.</p>
-        </div>
-        <p id="status" role="status" class="note"></p>
-        <a class="pill dark" id="manual" hidden target="_blank" rel="noopener noreferrer" data-en="Send via WhatsApp">Envoyer sur WhatsApp</a>
       </div>
     </section>
     <footer>

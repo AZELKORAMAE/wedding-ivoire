@@ -136,29 +136,23 @@ li:not(:last-child):after{content:"";position:absolute;width:calc(100% - 60px);t
 .letter svg{width:83px;height:72px;stroke-width:1.35}
 #reply-heading{font-size:clamp(24px,5vw,60px);letter-spacing:.02em;margin:27px 0}
 #reply-heading em{font:normal .86em Script;color:var(--gold)}
-#receipt p,#result p:first-of-type{font-size:clamp(27px,3vw,36px);overflow-wrap:anywhere}
+#receipt p{font-size:clamp(27px,3vw,36px);overflow-wrap:anywhere}
 #receipt button,#confirm{margin-top:28px}
-form,#result{max-width:475px;margin:35px auto 0;animation:arrive .55s both}
+form{max-width:475px;margin:35px auto 0;animation:arrive .55s both}
 .fields{display:flex;gap:16px;text-align:left;font-size:16px}
 .fields label{flex:1;min-width:0}
 .fields input{display:block;margin-top:7px;border:1px solid #c6bba6;border-radius:9px;width:100%;background:#fffdf8;padding:12px}
 .dark{background:var(--ink);color:var(--paper);box-shadow:0 7px 22px #1b3a5326}
 .dark svg{width:18px;transition:transform .3s}
 .dark:hover svg{transform:translateX(4px)}
-.dark:disabled{opacity:.65;cursor:wait}
-#result{outline:0}
-#result svg{color:var(--gold);width:58px;height:58px;stroke-width:2;margin-bottom:10px}
-#result path{stroke-dasharray:45;animation:checkmark .8s .3s both}
+#invalid-name{color:#8d3829}
 .reply .note{max-width:43ch}
-#status:empty{margin:0}
-#manual{margin-top:12px}
 @media(max-width:600px){
   #reply-heading em{display:block;margin:.3em 0}
   #reply-heading{font-size:9vw}
   #confirm{font-size:11px;letter-spacing:.085em;padding:0 17px;gap:8px}
   .fields{gap:12px}
 }
-@keyframes checkmark{from{stroke-dashoffset:45}to{stroke-dashoffset:0}}
 
 /* Ink, small ornaments and the programme timeline */
 ::highlight(unwritten){color:transparent;text-shadow:none}
